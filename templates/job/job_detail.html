@@ -1,0 +1,67 @@
+{% extends 'user/applicant_base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Job Details Card -->
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <div class="d-flex align-items-center mb-4">
+                    {% if job.logo %}
+                        <img src="{{ job.logo.url }}" alt="Company Logo" class="rounded-circle" width="60" height="60">
+                    {% else %}
+                        <img src="{% static 'images/default_logo.png' %}" alt="Default Logo" class="rounded-circle" width="60" height="60">
+                    {% endif %}
+                    <div class="ms-3">
+                        <h3 class="fw-bold">{{ job.title }}</h3>
+                        <p class="text-muted">{{ job.company }} • {{ job.location }}</p>
+                    </div>
+                </div>
+
+                <h5 class="fw-semibold">Job Description</h5>
+                <p>{{ job.description }}</p>
+
+                <h5 class="fw-semibold">Job Type</h5>
+                <span class="badge bg-primary">{{ job.job_type }}</span>
+
+                {% if job.salary %}
+                    <h5 class="fw-semibold mt-3">Salary</h5>
+                    <p class="text-success fw-bold">${{ job.salary }}</p>
+                {% endif %}
+
+                <p class="text-muted mt-3">Posted on: {{ job.posted_at|date:"F d, Y" }}</p>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'job_landing_page' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Jobs
+                    </a>
+
+                    {% if request.user.is_authenticated and request.user.userprofile.role == "applicant" %}
+                        <a href="{% url 'apply_for_job' job.id %}" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </a>
+                    {% else %}
+                        <button class="btn btn-secondary" disabled>Login as Applicant to Apply</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h5 class="fw-bold text-center">Company Details</h5>
+                <hr>
+                <p><strong>Company:</strong> {{ job.company }}</p>
+                <p><strong>Location:</strong> {{ job.location }}</p>
+                <p><strong>Job Type:</strong> <span class="badge bg-info">{{ job.job_type }}</span></p>
+                {% if job.salary %}
+                    <p><strong>Salary:</strong> <span class="text-success fw-bold">${{ job.salary }}</span></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+ {% endblock %}

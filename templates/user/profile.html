@@ -1,0 +1,112 @@
+{% extends dashboard_template %}
+{% load static %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+                    <h2 class="mb-0">My Profile</h2>
+                    <a href="{% url 'edit_profile' %}" class="btn btn-light">Edit Profile</a>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Profile Picture and Basic Info -->
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="card shadow-sm p-3">
+                                {% if user_profile.profile_picture %}
+                                    <img src="{{ user_profile.profile_picture.url }}" alt="Profile Picture" class="img-fluid rounded-circle mb-3" style="max-height: 200px;">
+                                {% else %}
+                                    <img src="{% static 'images/default_profile.png' %}" alt="Default profile" class="img-fluid rounded-circle mb-3" style="max-height: 200px;">
+                                {% endif %}
+                    
+                                <h4 class="mb-1">{{ user.get_full_name|default:user.username }}</h4>
+                                <p class="text-muted mb-2"><i class="fas fa-map-marker-alt"></i> {{ user_profile.location|default:"N/A" }}</p>
+                    
+                                <!-- Contact Links -->
+                                <div class="mb-2">
+                                    {% if user_profile.linkedin %}
+                                        <a href="{{ user_profile.linkedin }}" target="_blank" class="btn btn-sm btn-outline-primary mx-1"><i class="fab fa-linkedin"></i></a>
+                                    {% endif %}
+                                    {% if user_profile.github %}
+                                        <a href="{{ user_profile.github }}" target="_blank" class="btn btn-sm btn-outline-dark mx-1"><i class="fab fa-github"></i></a>
+                                    {% endif %}
+                                    {% if user_profile.website %}
+                                        <a href="{{ user_profile.website }}" target="_blank" class="btn btn-sm btn-outline-info mx-1"><i class="fas fa-globe"></i></a>
+                                    {% endif %}
+                                    {% if user_profile.resume %}
+                                        <a href="{{ user_profile.resume.url }}" target="_blank" class="btn btn-sm btn-outline-success mt-2"><i class="fas fa-file-pdf"></i> Resume</a>
+                                    {% endif %}
+                                </div>
+                    
+                                <p class="text-muted mt-3"><strong>Role:</strong> {{ user_profile.role|title }}</p>
+                            </div>
+                        </div>
+                    
+                        <!-- Details Section -->
+                        <div class="col-md-8">
+                            <!-- About -->
+                            <div class="card shadow-sm mb-3">
+                                <div class="card-header bg-light fw-bold">About</div>
+                                <div class="card-body">
+                                    <p>{{ user_profile.bio|default:"No bio provided." }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Skills Section -->
+                            <div class="card shadow-sm mb-3">
+                                <div class="card-header bg-light fw-bold">Skills</div>
+                                <div class="card-body">
+                                    {% if user_profile.skills_list %}
+                                        {% for skill in user_profile.skills_list %}
+                                            <span class="badge bg-primary me-1 mb-1">{{ skill }}</span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-muted">No skills listed.</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                                                
+                            <!-- Experience -->
+                            <div class="card shadow-sm mb-3">
+                                <div class="card-header bg-light fw-bold">Experience</div>
+                                <div class="card-body">
+                                    {{ user_profile.experience|linebreaks|default:"No experience provided." }}
+                                </div>
+                            </div>
+                    
+                            <!-- Education -->
+                            <div class="card shadow-sm mb-3">
+                                <div class="card-header bg-light fw-bold">Education</div>
+                                <div class="card-body">
+                                    {{ user_profile.education|linebreaks|default:"No education details provided." }}
+                                </div>
+                            </div>
+                    
+                            <!-- Contact Info -->
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-light fw-bold">Contact Info</div>
+                                <div class="card-body">
+                                    <p><i class="fas fa-envelope"></i> {{ user.email }}</p>
+                                    <p><i class="fas fa-phone"></i> {{ user_profile.phone_number|default:"N/A" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

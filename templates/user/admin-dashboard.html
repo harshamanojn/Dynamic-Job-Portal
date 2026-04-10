@@ -1,0 +1,65 @@
+{% extends 'user/admin_base.html' %}
+                {% block admin_content %}
+                <div class="container-fluid px-4">
+                    <!-- Welcome Card -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Welcome to Job Admin</h5>
+                            <p class="card-text">Use the sidebar navigation to manage jobs, applicants, and other administrative tasks.</p>
+                        </div>
+                    </div>
+                
+                    <!-- Analysis Card -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card text-white bg-primary shadow-sm">
+                                <div class="card-body d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="card-title text-white">Total Job Listings</h6>
+                                        <h3 class="fw-bold">{{ total_jobs }}</h3>
+                                    </div>
+                                    <i class="fas fa-briefcase fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Available Jobs Table -->
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">
+                            <h6 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Available Job Listings</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Title</th>
+                                            <th>Company</th>
+                                            <th>Location</th>
+                                            <th>Type</th>
+                                            <th>Posted</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for job in jobs %}
+                                        <tr>
+                                            <td>{{ job.title }}</td>
+                                            <td>{{ job.company }}</td>
+                                            <td>{{ job.location }}</td>
+                                            <td>{{ job.job_type }}</td>
+                                            <td>{{ job.posted_at|date:"M d, Y" }}</td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted">No job listings available.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                {% endblock %}

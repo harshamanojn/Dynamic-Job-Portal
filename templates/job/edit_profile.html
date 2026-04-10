@@ -1,0 +1,132 @@
+{% extends 'user/applicant-dashboard.html' %}
+{% load static %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">Edit Your Profile</h2>
+                </div>
+                <div class="container mt-4">
+                    <h2>Edit Profile</h2>
+                    
+                    {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <!-- Note the addition of action attribute and proper enctype -->
+                            <form method="post" action="{% url 'edit_profile' %}" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="id_full_name" class="form-label">Full Name</label>
+                                        {{ form.full_name.errors }}
+                                        {{ form.full_name }}
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label for="id_bio" class="form-label">Bio</label>
+                                        {{ form.bio.errors }}
+                                        {{ form.bio }}
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="id_phone_number" class="form-label">Phone Number</label>
+                                        {{ form.phone_number.errors }}
+                                        {{ form.phone_number }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="id_location" class="form-label">Location</label>
+                                        {{ form.location.errors }}
+                                        {{ form.location }}
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="id_profile_picture" class="form-label">Profile Picture</label>
+                                        {{ form.profile_picture.errors }}
+                                        {{ form.profile_picture }}
+                                        {% if profile.profile_picture %}
+                                            <div class="mt-2">
+                                                <img src="{{ profile.profile_picture.url }}" alt="Current profile picture" class="img-thumbnail" style="max-height: 100px;">
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label for="id_resume" class="form-label">Resume</label>
+                                        {{ form.resume.errors }}
+                                        {{ form.resume }}
+                                        {% if profile.resume %}
+                                            <div class="mt-2">
+                                                <a href="{{ profile.resume.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">View Current Resume</a>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="id_skills" class="form-label">Skills</label>
+                                    {{ form.skills.errors }}
+                                    {{ form.skills }}
+                                    <div class="form-text">List your key skills separated by commas</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="id_experience" class="form-label">Work Experience</label>
+                                    {{ form.experience.errors }}
+                                    {{ form.experience }}
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="id_education" class="form-label">Education</label>
+                                    {{ form.education.errors }}
+                                    {{ form.education }}
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="id_linkedin" class="form-label">LinkedIn Profile</label>
+                                        {{ form.linkedin.errors }}
+                                        {{ form.linkedin }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="id_github" class="form-label">GitHub Profile</label>
+                                        {{ form.github.errors }}
+                                        {{ form.github }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="id_website" class="form-label">Personal Website</label>
+                                        {{ form.website.errors }}
+                                        {{ form.website }}
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="{% url 'user_profile' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
